@@ -1,0 +1,40 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-29058" at "2026-04-20T03:18:07.1125591Z"
+[Licensing::Client] Code 1 while verifying Licensing Client signature (process Id: 7408, path: "C:/Program Files/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Error: HandshakeResponse reported an error:
+	ResponseCode: 505
+	ResponseStatus: Unsupported protocol version '1.16.2'.
+[Licensing::Module] Error: Failed to handshake to channel: "LicenseClient-29058"
+[Licensing::IpcConnector] LicenseClient-29058 channel disconnected successfully.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-29058-2022.3.62" at "2026-04-20T03:18:07.1388639Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 3668, path: "C:/Program Files/Unity/Hub/Editor/2022.3.62f3c1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.16.2+bdef8f5
+  Session Id:              15b5a532ec54484b84295168372fa8ec
+  Correlation Id:          b197fe01f425953d8996254fb6139449
+  External correlation Id: 8700597326401437762
+  Machine Id:              fxcZCGzdyaDPN5rRKDz/FB2xB5s=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-29058-2022.3.62" (connect: 0.00s, validation: 0.01s, handshake: 0.12s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-29058-2022.3.62-notifications" at "2026-04-20T03:18:07.2739051Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully updated license
+Built from '2022.3/china_unity/release' branch; Version is '2022.3.62f3c1 (1623fc0bbb97) revision 1451004'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26200) 64bit CoreCountrySpecific' Language: 'zh' Physical Memory: 16108 MB
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "F4-24NE-8J9Y-EE57-X974-XXXX"
+BatchMode: 0, IsHumanControllingUs: 1, StartBugReporterOnCrash: 1, Is64bit: 1, IsPro: 0
+[Licensing::Client] Successfully resolved entitlement details
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\2022.3.62f3c1\Editor\Unity.exe
+-projectPath
+d:\unity\My project
+-executeMethod
+CampusCreatorEditor.CleanAndRebuild
+-logFile
+d:\unity\My project\unity.log
+Successfully changed project path to: d:\unity\My project
+D:/unity/My project
+Exiting without the bug reporter. Application will terminate with return code 0

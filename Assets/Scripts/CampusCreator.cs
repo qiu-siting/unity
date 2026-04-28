@@ -271,11 +271,11 @@ public class CampusCreator : MonoBehaviour
         GameObject tree = new GameObject(name);
         tree.transform.position = position;
 
-        // 创建树干
+        // 创建树干 - 底部对齐地面
         GameObject trunk = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         trunk.name = "树干";
         trunk.transform.parent = tree.transform;
-        trunk.transform.localPosition = new Vector3(0, trunkHeight / 2f, 0);
+        trunk.transform.localPosition = new Vector3(0, trunkHeight, 0);
         trunk.transform.localScale = new Vector3(trunkWidth, trunkHeight, trunkWidth);
 
         Renderer trunkRenderer = trunk.GetComponent<Renderer>();
@@ -287,7 +287,7 @@ public class CampusCreator : MonoBehaviour
         GameObject leaves = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         leaves.name = "树叶";
         leaves.transform.parent = tree.transform;
-        leaves.transform.localPosition = new Vector3(0, trunkHeight + leafRadius * 0.5f, 0);
+        leaves.transform.localPosition = new Vector3(0, trunkHeight * 2 + leafRadius * 0.5f, 0);
         leaves.transform.localScale = new Vector3(leafRadius * 2f, leafRadius * 2f, leafRadius * 2f);
 
         Renderer leavesRenderer = leaves.GetComponent<Renderer>();
@@ -531,23 +531,27 @@ public class CampusCreator : MonoBehaviour
         GameObject streetLight = new GameObject(name);
         streetLight.transform.position = position;
 
-        // 灯杆
+        // Unity Cylinder 默认高度2，Pivot在中心
+        // 要让灯杆底部对齐地面(y=0)，需要: localPosition.y - localScale.y = 0
+        float poleHeight = streetLightHeight;
+
+        // 灯杆 - localPosition.y = poleHeight 让底部对齐地面
         GameObject pole = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         pole.name = "灯杆";
         pole.transform.parent = streetLight.transform;
-        pole.transform.localPosition = new Vector3(0, streetLightHeight / 2f, 0);
-        pole.transform.localScale = new Vector3(0.2f, streetLightHeight, 0.2f);
+        pole.transform.localPosition = new Vector3(0, poleHeight, 0);
+        pole.transform.localScale = new Vector3(0.2f, poleHeight, 0.2f);
 
         Renderer poleRenderer = pole.GetComponent<Renderer>();
         Material poleMat = new Material(Shader.Find("Standard"));
         poleMat.color = streetLightColor;
         poleRenderer.material = poleMat;
 
-        // 灯头
+        // 灯头 - 放在灯杆顶部
         GameObject lightHead = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         lightHead.name = "灯头";
         lightHead.transform.parent = streetLight.transform;
-        lightHead.transform.localPosition = new Vector3(0, streetLightHeight, 0);
+        lightHead.transform.localPosition = new Vector3(0, poleHeight * 2, 0);
         lightHead.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f);
 
         Renderer lightHeadRenderer = lightHead.GetComponent<Renderer>();
